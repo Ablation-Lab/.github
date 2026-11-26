@@ -3,11 +3,11 @@
 Independent research on AI agents. Our current project creates and tests review councils, groups of agents that analyse code, documents, plans and other types of files and data. We study agent behaviour, efficiency and output quality, including how agents review and challenge each other’s findings and how they share  and communicate with one another and people.
 
 
-The second part of our research looks at agent behavior, what changes when they message each other directly, how a person in the loop catches what agents miss and what reaches an agent that nobody intended them to see. The research is open and published as I go, with all the testing included, alongside the plugins and apps that grew out of running the experiments. (Assisted by Claude)
+The second part of our research looks at agent behaviour, what changes when they message each other directly, how a person in the loop catches what agents miss and what reaches an agent that nobody intended them to see. The research itself is private until the paper is published. The plugins and apps that grew out of running the experiments are public. (Assisted by Claude)
 
 ## Research
 
-**[Evolving Review Councils](https://github.com/Ablation-Lab/evolving-review-councils)**
+**[Evolving Review Councils](https://ablationlab.org)**
 
 Do councils of AI reviewers find more real problems than a single reviewer at the same cost, and can they evolve to get better over time? For example, a pull request reviewed by three AI reviewers, one checking correctness, one security and one the docs, with a judge ruling on their findings and an appeal re-checking anything the judge threw out or downgraded. The research plan is built and its main design decisions are made. It compares five ways of dividing the review work on 105 real bugs from public pull requests and security fixes, tests whether the appeal recovers the judge's mistakes, and lets the best council evolve, scoring it on 105 held-out bugs it never saw. The pilots are done, and the plan will be locked and published before the formal runs. It also tracks what reaches the agents that the council can't control, such as project instructions, connectors and built-in tools. The experiments run through Council Dial Lite, and the plan, run notes and open questions are published as the work happens.
 
