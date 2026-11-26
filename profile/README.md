@@ -50,7 +50,6 @@ A lightweight template for keeping a research project on one core question: ever
 ## Other repos
 
 - [ablationlab-site](https://github.com/Ablation-Lab/ablationlab-site): source for ablationlab.org
-- [council-video](https://github.com/Ablation-Lab/council-video): Remotion source for the Evolving Review Councils explainer video
 
 ## Elsewhere
 
