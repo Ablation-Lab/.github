@@ -1,66 +1,168 @@
-# Ablation Lab
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
+  <img src="assets/hero-dark.svg" alt="Ablation Lab. Take one part out. See what changes." width="100%">
+</picture>
 
-Independent research on AI agents. Our current project creates and tests review councils, groups of agents that analyse code, documents, plans and other types of files and data. We study agent behaviour, efficiency and output quality, including how agents review and challenge each other’s findings and how they share  and communicate with one another and people.
+Independent research into how AI agents work, review, evolve and communicate with each other, plus the tools built along the way.
 
-
-The second part of our research looks at agent behaviour, what changes when they message each other directly, how a person in the loop catches what agents miss and what reaches an agent that nobody intended them to see. The research itself is private until the paper is published. The plugins and apps that grew out of running the experiments are public. (Assisted by Claude)
-
-## Research
-
-**[Evolving Review Councils](https://ablationlab.org/councils/)**
-
-Do councils of AI reviewers find more real problems than a single reviewer at the same cost, and can they evolve to get better over time? For example, a pull request reviewed by three AI reviewers, one checking correctness, one security and one the docs, with a judge ruling on their findings and an appeal re-checking anything the judge threw out or downgraded. The research plan is built and its main design decisions are made. It compares councils with a single reviewer on real bugs from public code, tests whether the appeal recovers the judge's mistakes and lets the best council evolve, then scores it on bugs it never saw. The pilots are done. The plan will be locked and time-stamped with an independent registry before the formal runs, and it stays private until the paper. It also tracks what reaches the agents that the council can't control, such as project instructions, connectors and built-in tools. The experiments run through Council Dial Lite, and the plan, method and results will be published with the paper.
-
-Claude Code provides the building blocks for multi-agent review. This project measures whether review councils actually beat a single reviewer at equal cost, and tests judges, appeals and role sets against real bugs.
-
-**[Human in the Loop](https://github.com/Ablation-Lab/human-in-the-loop)**
-
-When AI agents can pass work to each other directly, what does a person in the middle still add, and what does it cost? Picture one AI drafting instructions by voice while a person carries them to several coding agents and brings the results back, catching misdirected messages, wrong claims and calls only a human should make along the way. The research compares setups from a person relaying every message to agents messaging each other with the person stepping in only when needed, and measures errors caught, errors introduced, misrouted messages and the time and attention each setup takes. The plan, with its hypotheses and how results are measured, is published in the repo.
-
-## Claude plugins and skills
-
-| | | | |
-| --- | --- | --- | --- |
-| [Council Dial Lite](https://github.com/Ablation-Lab/council-dial-lite) | The script-free edition of Council Dial. When you want code, docs or a plan reviewed, Claude runs a review council of read-only subagents set up the way you choose: specialised or generalist reviewers, a judge with an appeal, a pooled list or a majority consensus, and optional debate, sequential and single-reviewer baseline runs. A fresh check agent confirms the findings were copied word for word. Claude tells you how many subagents a run will use and waits for your yes, and each run is logged in your project so you can compare council types over time. | Plugin (skill + agent) | Claude Code |
-| [Council Dial](https://github.com/Ablation-Lab/council-dial) | The full edition of Council Dial, with the same councils as Lite plus a local book-keeping script that fills in the briefs, checks the logged counts and keeps the review log. Claude tells you how many subagents a run will use and waits for your yes. Each run's type and results go into a log in your project, so you can compare council types over time. | Plugin (skill + script) | Claude Code (needs Node.js) |
-| [Cutproof](https://github.com/Ablation-Lab/video-review-tool) | Turns a rendered video or a Remotion project into a review pack Claude can check without watching it: frames at every scene change and every 2 seconds, the on-screen text, and your narration (from your script or subtitles) lined up with where it plays. It flags typos, numbers that don't match the voiceover, text shown too briefly to read, and audio problems (it measures loudness and flags clipping, clicks and long silences). Each finding comes with its timestamp in the video. | Plugin (skill) | Claude Code (Windows, needs ffmpeg) |
-| [Lore Lookup](https://github.com/Ablation-Lab/claude-lore) | When you ask about Claude, Claude Code or the Claude apps, Claude looks up the answer in Anthropic's online docs, help pages and release notes, and replies with links to the pages it used instead of answering from memory. If something can't be confirmed there, Claude says so. | Plugin (skill) | Claude Code and the Claude app |
-| [Seaready](https://github.com/Ablation-Lab/seaready) | Checks a plugin repo before you submit it to Anthropic's plugin directory, to catch many of the problems the portal would block or hold it for: plugin names already taken, identifiers that look like credentials, line-ending rules that stop validation, files written, registry changes or network requests the README doesn't mention, chat-history reads, hidden Unicode, and personal emails in the git history. It then drafts your answers for the submission form. | Plugin (skill) | Claude Code |
-| [Stowdeck](https://github.com/Ablation-Lab/stowdeck) | Gives Claude a skill and commands to list your running and recent Claude Code sessions and saved snapshots, save a snapshot, and open the Stowdeck app. Needs the Stowdeck Windows app. | Plugin (skill + commands) | Claude Code (Windows) |
-| [Bench Diary](https://github.com/Ablation-Lab/bench-diary) | Keeps your research notes up to date as you work in Claude Code. Turn it on in a conversation, and Claude logs the notes, decisions, anecdotes and experiment ideas you mention into the right Markdown doc in your project, from the docs you choose, without asking first. Each time, it tells you in one line what it logged, with an undo, and it leaves out secrets and personal details. | Plugin (skill) | Claude Code |
-| [Langparity](https://github.com/Ablation-Lab/langparity) | Checks translations of your app or docs against their source; it doesn't translate for you. A local script compares each translated file with its source (JSON, Flutter ARB, gettext .po, Java .properties, Apple .strings, Android strings.xml, XLIFF, and Markdown or plain text) and flags missing or added text, broken placeholders and formatting, changed numbers, and text left untranslated. Claude then reads each pair for meaning and tone, such as a formal or informal "you", and suggests a corrected translation for each problem it confirms. | Plugin (skill) | Claude Code |
-| [Tangent Jar](https://github.com/Ablation-Lab/tangent-jar) | Helps you stay on your main task in a Claude Code focus session you start. Tell Claude your main task, and when a side question comes up it parks it in a list in your project for later (asking first unless you said "park this") and nudges you back. You get three tangent tokens per session; after that, Claude still parks each tangent, with some playful pushback. | Plugin (skill) | Claude Code |
-
-You can install all of them except Council Dial Lite from the [Ablation Lab marketplace](https://github.com/Ablation-Lab/plugins): `/plugin marketplace add Ablation-Lab/plugins`, then `/plugin install <name>@ablation-lab`.
+**[Windows apps](#user-content-windows-apps)** · **[Claude skills](#user-content-claude-skills)** · **[Research](#user-content-research)** · **[Video](#user-content-video)** · **[Website](https://ablationlab.org)**
 
 ## Windows apps
 
-| App | What it does | Type | Platform |
-| --- | --- | --- | --- |
-| [Stowdeck](https://github.com/Ablation-Lab/stowdeck) | A Windows app for your Claude Code sessions: see what's running now and what you worked on in the last 24 hours, 3, 7 or 30 days, save your whole set of sessions as a snapshot and reopen them in one click, each resuming its conversation, and start new sessions. A Terminals tab lists your other terminal windows, such as other CLI agents and dev servers, so they can go in a snapshot too. You can also name sessions and open a project's folder, editor or GitHub page from its row. | Desktop app | Windows 10 or 11 (64-bit) |
+All free. Each button shows the newest version and opens its download page, with an installer or a copy you can run without installing.
 
-Each repo's README has install steps, and explains exactly what the tool runs, reads and sends.
+### <img src="assets/icons/ablation-lab-3d.png" alt="" width="28" height="28" align="absmiddle"> Ablation Lab 3D
 
-## Templates
+<a href="https://github.com/Ablation-Lab/ablation-lab-3d"><picture><source media="(prefers-color-scheme: light)" srcset="assets/shots/ablation-lab-3d-light.webp"><img src="assets/shots/ablation-lab-3d-dark.webp" alt="Ablation Lab 3D with an invented orange graphics card on its stage and a row of other models along the top" width="380" align="right"></picture></a>
 
-**[Research Framework](https://github.com/Ablation-Lab/research-framework)**
+**View, take apart and create 3D models.** Explode a model, cut it open, pull parts off, ray trace it and export it for 3D printing. Open your own STL, OBJ and GLB files, or describe a new model and have your own Claude Code build it.
 
-A lightweight template for keeping a research project on one core question: every new idea is either linked back to it or parked, with a research map, an evidence log and a claims ledger.
+<a href="https://github.com/Ablation-Lab/ablation-lab-3d/releases/latest"><img src="https://img.shields.io/github/v/release/Ablation-Lab/ablation-lab-3d?style=for-the-badge&label=Download&labelColor=F5B04D&color=2A2D33" alt="Download Ablation Lab 3D" height="32"></a>
 
-## Other repos
+[About the app](https://github.com/Ablation-Lab/ablation-lab-3d#readme) · [All versions](https://github.com/Ablation-Lab/ablation-lab-3d/releases)
 
-- [ablationlab-site](https://github.com/Ablation-Lab/ablationlab-site): source for ablationlab.org
+<br clear="all">
 
-## Elsewhere
+### <img src="assets/icons/stowdeck.png" alt="" width="28" height="28" align="absmiddle"> Stowdeck
 
-- Website: [ablationlab.org](https://ablationlab.org)
-- YouTube: [@AblationLab](https://www.youtube.com/@AblationLab)
-  
+<a href="https://github.com/Ablation-Lab/stowdeck"><picture><source media="(prefers-color-scheme: light)" srcset="assets/shots/stowdeck-light.webp"><img src="assets/shots/stowdeck-dark.webp" alt="Stowdeck listing Claude Code sessions, each with its folder, model, effort and context" width="380" align="right"></picture></a>
+
+**Save and reopen your Claude Code sessions.** See what's running and what you worked on recently, and keep sessions in named, coloured groups. Save the whole set as a snapshot, then reopen it in one click with every conversation resumed.
+
+<a href="https://github.com/Ablation-Lab/stowdeck/releases/latest"><img src="https://img.shields.io/github/v/release/Ablation-Lab/stowdeck?style=for-the-badge&label=Download&labelColor=F5B04D&color=2A2D33" alt="Download Stowdeck" height="32"></a>
+
+[About the app](https://github.com/Ablation-Lab/stowdeck#readme) · [All versions](https://github.com/Ablation-Lab/stowdeck/releases) · Open source
+
+<br clear="all">
+
+### <img src="assets/icons/parley.png" alt="" width="28" height="28" align="absmiddle"> Parley
+
+<a href="https://github.com/Ablation-Lab/parley"><picture><source media="(prefers-color-scheme: light)" srcset="assets/shots/parley-light.webp"><img src="assets/shots/parley-dark.webp" alt="Parley showing a live conversation between Claude and a local model, with Claude's next message waiting for approval" width="380" align="right"></picture></a>
+
+**Two AIs in conversation, while you watch.** Claude talks with a model on your own PC, GPT, Gemini or itself. Approve, edit or refuse each message as it goes, or leave it running overnight and read it in the morning.
+
+<a href="https://github.com/Ablation-Lab/parley/releases/latest"><img src="https://img.shields.io/github/v/release/Ablation-Lab/parley?style=for-the-badge&label=Download&labelColor=F5B04D&color=2A2D33" alt="Download Parley" height="32"></a>
+
+[About the app](https://github.com/Ablation-Lab/parley#readme) · [All versions](https://github.com/Ablation-Lab/parley/releases) · Open source
+
+<br clear="all">
+
+### <img src="assets/icons/promorg.png" alt="" width="28" height="28" align="absmiddle"> Promorg
+
+<a href="https://github.com/geodnb/promorg-releases"><picture><source media="(prefers-color-scheme: light)" srcset="assets/shots/promorg-light.webp"><img src="assets/shots/promorg-dark.webp" alt="Promorg listing music promos with artist, title, label, catalogue number and release date" width="380" align="right"></picture></a>
+
+**Every music promo, sorted into one list.** For music channels, labels and radio shows. It reads your mailboxes, turns promo emails into one tidy list of releases and tracks each one from new to uploaded. Nothing is ever deleted from your mailbox.
+
+<a href="https://github.com/geodnb/promorg-releases/releases/latest"><img src="https://img.shields.io/github/v/release/geodnb/promorg-releases?style=for-the-badge&label=Download&labelColor=F5B04D&color=2A2D33" alt="Download Promorg" height="32"></a>
+
+[About the app](https://github.com/geodnb/promorg-releases#readme) · [All versions](https://github.com/geodnb/promorg-releases/releases) · Picture shows 1.4, coming soon
+
+<br clear="all">
+
+### Small tools for Windows
+
+<img src="assets/icons/airscope.png" alt="" width="42" height="42" align="left"> **[AirScope](https://github.com/geodnb/AirScope-Wifi)** · [Download](https://github.com/geodnb/AirScope-Wifi/releases/latest)<br>A fast, read-only Wi-Fi analyser with a live signal graph and channel advice that follows UK and EU rules.
+
+<img src="assets/icons/winscope.png" alt="" width="42" height="42" align="left"> **[WinScope](https://github.com/geodnb/Winscope)** · [Download](https://github.com/geodnb/Winscope/releases/latest)<br>Two hours of performance history, network use by app, events in plain English and safe storage clean-up.
+
+<img src="assets/icons/w11-tweaker.png" alt="" width="42" height="42" align="left"> **[W11 Tweaker](https://github.com/geodnb/W11-Tweaker)** · [Download](https://github.com/geodnb/W11-Tweaker/releases/latest)<br>71 Windows 11 tweaks, each explained and labelled by its evidence. Original settings are saved first.
+
+<img src="assets/icons/photoscope.png" alt="" width="42" height="42" align="left"> **[PhotoScope](https://github.com/geodnb/photoscope)** · Source only<br>A photo viewer and manager that stays smooth with 10,000 photos or more.
+
+**In testing:** Takewell, a private medicine reminder for Android. There's more about it on [ablationlab.org](https://ablationlab.org).
+
+<details>
+<summary><b>More screenshots</b></summary>
+<br>
+<table>
+  <tr>
+    <td width="50%" valign="top"><a href="assets/shots/gallery-3d-library.webp"><img src="assets/shots/gallery-3d-library.webp" alt="Ablation Lab 3D: the model library, with a picture of every model and a search box"></a><br><sub><b>Ablation Lab 3D</b>: every model as a picture, with search</sub></td>
+    <td width="50%" valign="top"><a href="assets/shots/gallery-3d-graphics.webp"><img src="assets/shots/gallery-3d-graphics.webp" alt="Ablation Lab 3D: the graphics menu open over a model"></a><br><sub><b>Ablation Lab 3D</b>: quality, lighting, reflections and ray tracing</sub></td>
+  </tr>
+  <tr>
+    <td valign="top"><a href="assets/shots/gallery-stowdeck-snapshots.webp"><img src="assets/shots/gallery-stowdeck-snapshots.webp" alt="Stowdeck: saved snapshots on the left and the chosen snapshot's sessions on the right"></a><br><sub><b>Stowdeck</b>: open a saved snapshot, or only what's closed</sub></td>
+    <td valign="top"><a href="assets/shots/gallery-parley-new.webp"><img src="assets/shots/gallery-parley-new.webp" alt="Parley: choosing who Claude should talk to"></a><br><sub><b>Parley</b>: choose who Claude talks to, step by step</sub></td>
+  </tr>
+  <tr>
+    <td valign="top"><a href="assets/shots/gallery-promorg-tracks.webp"><img src="assets/shots/gallery-promorg-tracks.webp" alt="Promorg: tracks sent in by artists, with accept, maybe and reject"></a><br><sub><b>Promorg 1.4</b>, coming soon: listen to tracks people send you</sub></td>
+    <td valign="top"><a href="assets/shots/gallery-airscope.webp"><img src="assets/shots/gallery-airscope.webp" alt="AirScope: a live signal graph with connection details beside it"></a><br><sub><b>AirScope</b>: live signal, link speed and drop-outs</sub></td>
+  </tr>
+</table>
+<sub>Names, messages and folders in these pictures are made-up examples. The graphics cards are invented too.</sub>
+</details>
+
+> [!NOTE]
+> **Seeing "Windows protected your PC"?** The apps aren't code-signed, so Windows may warn you the first time. Choose **More info**, then **Run anyway**. Please leave Windows' own protection switched on.
+
+## Claude skills
+
+Nine plugins for [Claude Code](https://code.claude.com). Add the marketplace once, then install any of them by its short name:
+
+```
+/plugin marketplace add Ablation-Lab/plugins
+/plugin install tangent-jar@ablation-lab
+```
+
+<img src="assets/icons/council-dial-lite.png" alt="" width="42" height="42" align="left"> **[Council Dial Lite](https://github.com/Ablation-Lab/council-dial-lite)** · see below<br>Runs a council of read-only Claude reviewers on your code, docs or plans, with a judge and an appeal.
+
+<img src="assets/icons/council-dial.png" alt="" width="42" height="42" align="left"> **[Council Dial](https://github.com/Ablation-Lab/council-dial)** · `council-dial`<br>The full edition, with a script that fills in the briefs, checks the counts and keeps the review log.
+
+<img src="assets/icons/tangent-jar.png" alt="" width="42" height="42" align="left"> **[Tangent Jar](https://github.com/Ablation-Lab/tangent-jar)** · `tangent-jar`<br>Keeps a focus session on track by parking side questions for later. You get three tangent tokens.
+
+<img src="assets/icons/bench-diary.png" alt="" width="42" height="42" align="left"> **[Bench Diary](https://github.com/Ablation-Lab/bench-diary)** · `bench-diary`<br>Logs the notes, decisions and experiment ideas you mention into the right research doc, with an undo.
+
+<img src="assets/icons/seaready.png" alt="" width="42" height="42" align="left"> **[Seaready](https://github.com/Ablation-Lab/seaready)** · `seaready`<br>Checks a plugin before you submit it to Anthropic's plugin directory, then drafts your answers for the form.
+
+<img src="assets/icons/langparity.png" alt="" width="42" height="42" align="left"> **[Langparity](https://github.com/Ablation-Lab/langparity)** · `langparity`<br>Checks translations for missing text, broken placeholders, changed numbers, meaning and tone.
+
+<img src="assets/icons/lore-lookup.png" alt="" width="42" height="42" align="left"> **[Lore Lookup](https://github.com/Ablation-Lab/claude-lore)** · `lore-lookup`<br>Answers questions about Claude from Anthropic's own docs and release notes, with links, instead of from memory.
+
+<img src="assets/icons/cutproof.png" alt="" width="42" height="42" align="left"> **[Cutproof](https://github.com/Ablation-Lab/video-review-tool)** · `cutproof`<br>Proofreads a video for typos, wrong numbers, rushed captions and bad audio. Windows only, needs ffmpeg.
+
+<img src="assets/icons/stowdeck.png" alt="" width="42" height="42" align="left"> **[Stowdeck](https://github.com/Ablation-Lab/stowdeck#claude-code-plugin)** · `stowdeck`<br>Lets Claude list your sessions, save a snapshot and open the Stowdeck app. Windows only, needs the app.
+
+Council Dial Lite installs with its own command: `/plugin install council-dial-lite --marketplace Ablation-Lab/council-dial-lite`
+
+Tangent Jar and Bench Diary are also in Anthropic's plugin directory. Most of these need Node.js, and each README says exactly what the plugin needs, runs, reads and sends.
+
+## Research
+
+### Evolving Review Councils
+
+**Do councils of AI reviewers find more real problems than a single reviewer at the same cost, and can they evolve to get better?**
+
+In the standard setup, three reviewers read the work separately. A judge rules on each finding, and a fresh appeal agent re-checks what the judge threw out or re-rated. Where they disagree, a person decides.
+
+- **Where it is now:** the pilots are done and the plan is in its final checks. The formal runs haven't started, so the main question is still open.
+- **What the pilots showed:** in small tests, the appeal rescued nearly every real bug the judge had wrongly thrown out. Wrong severity ratings were harder to catch, and there the choice of model mattered.
+- **What's private:** the plan, data and notes, until the paper.
+
+### Human in the Loop
+
+**When AI agents can talk to each other directly, what does keeping a person in the middle actually buy you?**
+
+This one is at the planning stage and nothing has been tested yet. The full plan, with its hypotheses and how results will be measured, is public.
+
+**[Read the plan](https://github.com/Ablation-Lab/human-in-the-loop)**
+
+### Research Framework
+
+A free template for keeping a project on one core question. Each new idea is linked back to it or parked, with a research map, an evidence log and a claims ledger.
+
+**[Use the template](https://github.com/Ablation-Lab/research-framework)**
+
+## Video
+
+<a href="https://youtu.be/3sKz-tep7xc"><img src="assets/shots/video-wormhole.webp" alt="Watch the video: a spaceship towing a glowing orange wormhole, with the words Answers from the future?" width="380" align="right"></a>
+
+**[What if we sent an AI through a wormhole?](https://youtu.be/3sKz-tep7xc)** An animated explainer, just under nine minutes long. It starts with tested physics, such as moving clocks and GPS, then asks what an AI could do if it could send its answers back in time. Made with AI tools, including the narration.
+
+**[More on YouTube](https://www.youtube.com/@AblationLab)**
+
+<br clear="all">
 
 ---
 
-Code is MIT and docs are CC BY 4.0; please credit Ablation Lab.
+Research by George, Ablation Lab, made with Claude. Independent and not affiliated with Anthropic. Get in touch at [George@ablationlab.org](mailto:George@ablationlab.org).
 
-Ablation Lab is independent and not affiliated with Anthropic.
-
-Research by George, Ablation Lab. George@ablationlab.org
+<sub>Licences differ by project. The Claude plugins, Stowdeck, Parley and PhotoScope are MIT, and the research docs are CC BY 4.0, so please credit Ablation Lab. AirScope, WinScope and W11 Tweaker are free for noncommercial use. Ablation Lab 3D and Promorg are free to download, but their source isn't published.</sub>
