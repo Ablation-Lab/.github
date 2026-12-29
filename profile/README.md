@@ -3,7 +3,7 @@
   <img src="assets/hero-dark.svg" alt="Ablation Lab. Take one part out. See what changes." width="100%">
 </picture>
 
-Independent research into how AI agents, skills, plugins & various applications.
+Independent research on AI agents, skills, plugins & various applications.
 
 **[Windows apps](#user-content-windows-apps)** · **[Claude skills](#user-content-claude-skills)** · **[Research](#user-content-research)** · **[Video](#user-content-video)** · **[Website](https://ablationlab.org)**
 
